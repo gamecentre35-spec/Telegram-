@@ -1,597 +1,97 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
-   <script src="https://quge5.com/88/tag.min.js" data-zone="313789" async data-cfasync="false"></script>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sanwar Group</title>
-
-<style>
-:root {
-  --tg-bg:#101721;
-  --tg-bubble:#1E2837;
-  --tg-text:#E7ECF2;
-  --tg-muted:#8593A6;
-  --tg-accent:#3390EC;
-  --tg-purple:#9333EA;
-  --tg-red:#EF4444;
-  --tg-border:#2D394A;
-}
-
-* {
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
-
-body {
-  background:var(--tg-bg);
-  color:var(--tg-text);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-  min-height:100vh;
-}
-
-header {
-  background:#17202D;
-  padding:14px 16px;
-  border-bottom:1px solid var(--tg-border);
-  position:sticky;
-  top:0;
-  z-index:10;
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-}
-
-.header-top {
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-
-.avatar {
-  width:40px;
-  height:40px;
-  border-radius:50%;
-  background:linear-gradient(135deg,var(--tg-accent),var(--tg-purple),var(--tg-red));
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-weight:700;
-  font-size:18px;
-}
-
-header h1 {
-  font-size:16px;
-  font-weight:600;
-  background:linear-gradient(90deg,var(--tg-accent),var(--tg-purple),var(--tg-red));
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-}
-
-header p {
-  font-size:12px;
-  color:var(--tg-muted);
-  margin-top:2px;
-}
-
-.search-container {
-  position:relative;
-  width:100%;
-}
-
-.search-container input {
-  width:100%;
-  padding:10px 16px 10px 36px;
-  border-radius:20px;
-  border:1px solid var(--tg-border);
-  background:#101721;
-  color:var(--tg-text);
-  font-size:14px;
-  outline:none;
-}
-
-.search-container input:focus {
-  border-color:var(--tg-purple);
-  box-shadow:0 0 0 2px rgba(147,51,234,.15);
-}
-
-.search-container input::placeholder {
-  color:var(--tg-muted);
-}
-
-.search-container svg {
-  position:absolute;
-  left:12px;
-  top:50%;
-  transform:translateY(-50%);
-  width:16px;
-  height:16px;
-  fill:var(--tg-muted);
-}
-
-#feed {
-  padding:16px;
-  max-width:720px;
-  margin:0 auto;
-  display:flex;
-  flex-direction:column;
-  gap:12px;
-}
-
-.bubble {
-  background:var(--tg-bubble);
-  border-radius:12px;
-  padding:12px 14px;
-  max-width:95%;
-  word-wrap:break-word;
-  overflow-wrap:anywhere;
-  cursor:pointer;
-  transition:background .2s,border-color .2s;
-  position:relative;
-  border:1px solid transparent;
-}
-
-.bubble:hover {
-  background:#253245;
-  border-color:rgba(147,51,234,.35);
-}
-
-.bubble .meta {
-  font-size:11px;
-  color:var(--tg-muted);
-  margin-bottom:6px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:8px;
-}
-
-.meta-right {
-  display:flex;
-  align-items:center;
-  gap:8px;
-}
-
-.views-badge {
-  display:flex;
-  align-items:center;
-  gap:4px;
-  font-weight:500;
-  color:#B0BEC5;
-  background:rgba(0,0,0,.2);
-  padding:2px 6px;
-  border-radius:10px;
-}
-
-.views-badge svg {
-  width:12px;
-  height:12px;
-  fill:currentColor;
-}
-
-.bubble .title {
-  font-weight:600;
-  font-size:14px;
-  margin-bottom:6px;
-  background:linear-gradient(90deg,var(--tg-accent),var(--tg-purple),var(--tg-red));
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-}
-
-.bubble .content {
-  font-size:14px;
-  line-height:1.5;
-  white-space:pre-wrap;
-}
-
-.link-btn {
-  display:inline-block;
-  margin-top:8px;
-  padding:8px 12px;
-  background:rgba(51,144,236,.15);
-  border:1px solid var(--tg-accent);
-  color:var(--tg-accent);
-  text-decoration:none;
-  border-radius:6px;
-  font-weight:600;
-  font-size:13px;
-  word-break:break-all;
-}
-
-.link-btn:hover {
-  background:rgba(147,51,234,.2);
-  border-color:var(--tg-purple);
-  color:#C084FC;
-}
-
-.code-container {
-  margin-top:10px;
-  border-radius:8px;
-  overflow:hidden;
-  border:1px solid #334155;
-  background:#0f172a;
-}
-
-.code-header {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:8px 12px;
-  background:#1e293b;
-  border-bottom:1px solid #334155;
-}
-
-.code-header span {
-  font-size:12px;
-  color:#94a3b8;
-  font-family:monospace;
-}
-
-.copy-code-btn {
-  background:transparent;
-  border:none;
-  color:#C084FC;
-  font-size:12px;
-  cursor:pointer;
-  display:flex;
-  align-items:center;
-  gap:4px;
-}
-
-.copy-code-btn:hover {
-  color:#F87171;
-}
-
-.code-content {
-  padding:12px;
-  overflow-x:auto;
-  font-family:monospace;
-  font-size:13px;
-  color:#e2e8f0;
-  white-space:pre;
-}
-
-.copied {
-  background:linear-gradient(90deg,var(--tg-purple),var(--tg-red)) !important;
-  color:white !important;
-  padding:5px 8px;
-  border-radius:5px;
-}
-
-.bubble img {
-  max-width:100%;
-  border-radius:8px;
-  margin-top:8px;
-  display:block;
-}
-
-#status {
-  text-align:center;
-  color:var(--tg-muted);
-  padding:40px 16px;
-  font-size:14px;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <script src="https://quge5.com/88/tag.min.js" data-zone="313789" async data-cfasync="false"></script>
+  <title>Final Stike website</title>
+  <style>
+    :root{--red:#e00000;--dark:#090000;--white:#fff}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;font-family:Arial,Helvetica,sans-serif;color:#fff;background:#080808;overflow-x:hidden}
+    .page{min-height:100vh;position:relative;isolation:isolate;padding:26px 18px 100px;display:flex;flex-direction:column;align-items:center;overflow:hidden}
+    .page:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(165deg,#050505 0 32%,#260000 32% 47%,#760000 47% 64%,#bd0000 64% 100%)}
+    .page:after{content:"";position:absolute;z-index:-1;inset:35% -20% auto;height:260px;background:linear-gradient(170deg,transparent 0 28%,rgba(0,0,0,.25) 28% 58%,transparent 58%);transform:rotate(-4deg);pointer-events:none}
+    .profile{width:min(100%,590px);display:flex;flex-direction:column;align-items:center;text-align:center}
+    .avatar-wrap{width:clamp(190px,42vw,280px);aspect-ratio:1;border-radius:50%;padding:0;background:#ffbd00;overflow:hidden;box-shadow:0 0 0 0 rgba(255,190,0,.5);animation:avatarPop .9s cubic-bezier(.2,.9,.25,1.2) both,glow 3s 1s infinite}
+    .avatar{width:100%;height:100%;object-fit:cover;object-position:center 28%;border-radius:50%}
+    h1{font-size:34px;margin:34px 0 18px;letter-spacing:.2px;animation:rise .7s .15s both}
+    .subtitle{font-size:25px;margin:0 0 32px;color:#f4eeee;animation:rise .7s .25s both}
+    .social{display:flex;align-items:center;justify-content:center;width:60px;height:60px;border-radius:16px;background:#fff;color:#e1306c;font-size:33px;text-decoration:none;box-shadow:0 7px 20px #0005;transition:.25s;animation:rise .7s .35s both}
+    .social:hover{transform:translateY(-6px) rotate(-5deg) scale(1.08)}
+    .book{margin:38px 0 42px;width:min(82%,410px);padding:21px 18px;border-radius:50px;background:#050505;color:white;text-decoration:none;font-size:23px;font-weight:600;box-shadow:0 10px 24px #0005;transition:transform .25s,box-shadow .25s;animation:rise .7s .45s both}
+    .book:hover{transform:translateY(-5px) scale(1.025);box-shadow:0 15px 30px #0008}
+    .links{width:min(100%,590px);display:grid;gap:22px}
+    .link-card{min-height:118px;background:#fff;color:#4a4a4a;border-radius:70px;display:flex;align-items:center;justify-content:space-between;padding:14px 28px;text-decoration:none;font-size:25px;font-weight:700;box-shadow:0 8px 25px #0002;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s;animation:rise .7s both}
+    .link-card:nth-child(1){animation-delay:.55s}.link-card:nth-child(2){animation-delay:.68s}.link-card:nth-child(3){animation-delay:.81s}
+    .link-card:before{content:"";position:absolute;inset:0;transform:translateX(-120%) skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);transition:transform .65s}
+    .link-card:hover:before{transform:translateX(120%) skewX(-20deg)}
+    .link-card:hover{transform:translateY(-7px) scale(1.015);box-shadow:0 16px 30px #0004}
+    .link-card:active,.book:active,.social:active{transform:scale(.96)}
+    .left{display:flex;align-items:center;gap:22px;min-width:0}
+    .logo{width:68px;height:68px;flex:0 0 68px;display:grid;place-items:center;font-size:42px}
+    .youtube{color:#f00000}.telegram{background:#2aa8df;color:#fff;border-radius:50%;font-size:38px}
+    .aiprompt{background:linear-gradient(135deg,#8e2de2,#4a00e0);color:#fff;border-radius:16px;font-size:34px}
+    .bundle-img{width:76px;height:76px;border-radius:50%;object-fit:cover;flex:0 0 76px}
+    .link-text{text-align:center;flex:1;line-height:1.25}
+    .chevron{font-size:30px;transition:transform .3s;margin-left:10px}
+    .bundle.open .chevron{transform:rotate(180deg)}
+    .bundle-detail{display:none;background:#fff;color:#555;border-radius: ;:24px;padding:18px 24px;margin-top:-14px;text-align:center;animation:rise .35s both}
+    .bundle-detail.show{display:block}
+    footer{position:absolute;bottom:0;left:0;width:100%;background:#f6f6f6;color:#171717;text-align:center;padding:22px 10px;font-size:19px}
+    footer strong{color:#111}
+    @keyframes rise{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes avatarPop{from{opacity:0;transform:scale(.55) rotate(-12deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+    @keyframes glow{0%,100%{box-shadow:0 0 0 0 #ffbd0020}50%{box-shadow:0 0 0 12px #ffbd000d}}
+    @media(max-width:420px){.page{padding-top:22px}.subtitle{font-size:22px}.link-card{min-height:102px;padding:12px 19px;font-size:21px}.logo{width:58px;height:58px;flex-basis:58px}.bundle-img{width:65px;height:65px;flex-basis:65px}.book{font-size:20px}footer{font-size:16px}}
+  </style>
 </head>
-
 <body>
+<main class="page">
+  <section class="profile">
+    <div class="avatar-wrap">
+      <img class="avatar" src="image.png" alt="Profile photo">
+    </div>
+    <h1>SANWAR LAL GADRI</h1>
+    <p class="subtitle">Editor and Creator</p>
+    <a class="social" href="https://instagram.com/" target="_blank" aria-label="Instagram">◎</a>
+    <a class="book" href="https://instagram.com/" target="_blank">Book a session with me</a>
+  </section>
 
-<header>
-  <div class="header-top">
-    <div class="avatar">F</div>
+  <section class="links">
     <div>
-      <h1>FINAL STRIKE</h1>
-      <p>Read-only · Public</p>
+      <a class="link-card" href="https://youtube.com/@finaa-aa?si=96vubaiHVugQebCI" target="_blank">
+        <span class="left"><span class="logo youtube">▶</span></span>
+        <span class="link-text">My YouTube</span>
+        <span style="width:30px"></span>
+      </a>
+      <a class="link-card" href="https://t.me/ffinalstrike" target="_blank">
+        <span class="left"><span class="logo telegram">➤</span></span>
+        <span class="link-text">My Telegram</span>
+        <span style="width:30px"></span>
+      </a>
+      <!-- ✅ AI Prompt button - ab baaki buttons ke saath barabar gap -->
+      <a class="link-card" href="page.html" target="_blank">
+        <span class="left"><span class="logo aiprompt">🤖</span></span>
+        <span class="link-text">AI Prompt</span>
+        <span style="width:30px"></span>
+      </a>
     </div>
-  </div>
-
-  <div class="search-container">
-    <svg viewBox="0 0 24 24">
-      <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
-    </svg>
-    <input type="text" id="searchInput" placeholder="Search prompts, text or links...">
-  </div>
-</header>
-
-<div id="feed">
-  <div id="status">Loading posts…</div>
-</div>
-
-<script type="module">
-
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-app.js";
-
-import {
-  getDatabase,
-  ref,
-  onValue,
-  runTransaction
-} from "https://www.gstatic.com/firebasejs/13.2.0/firebase-database.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyBe4FGAYsgFq5UXL-nqiomOHA6X3Jh7IKg",
-  authDomain: "happy-c4a22.firebaseapp.com",
-  databaseURL: "https://happy-c4a22-default-rtdb.firebaseio.com",
-  projectId: "happy-c4a22",
-  storageBucket: "happy-c4a22.firebasestorage.app",
-  messagingSenderId: "307926114887",
-  appId: "1:307926114887:web:c0b43266d4158329d5c762",
-  measurementId: "G-F7D1YDPJ0F"
-};
-
-const app = initializeApp(firebaseConfig);
-const db = getDatabase(app);
-
-const postsRef = ref(db,'posts');
-
-const feed = document.getElementById("feed");
-const status = document.getElementById("status");
-const searchInput = document.getElementById("searchInput");
-
-let allPosts = [];
-let viewedPostsThisSession = new Set();
-
-onValue(postsRef,(snapshot)=>{
-
-  if(status) status.remove();
-
-  allPosts = [];
-
-  if(!snapshot.exists()){
-    feed.innerHTML = '<div id="status">Abhi koi post nahi hai.</div>';
-    return;
+  </section>
+</main>
+<script>
+  function toggleBundle(e){
+    e.preventDefault();
+    document.querySelector('.bundle').classList.toggle('open');
+    document.getElementById('bundleDetail').classList.toggle('show');
   }
-
-  snapshot.forEach((childSnapshot)=>{
-    allPosts.push({
-      id:childSnapshot.key,
-      ...childSnapshot.val()
+  document.querySelectorAll('a').forEach(link=>{
+    link.addEventListener('click',function(){
+      if(this.classList.contains('bundle')) return;
+      this.animate([{filter:'brightness(1)'},{filter:'brightness(1.18)'},{filter:'brightness(1)'}],{duration:350});
     });
   });
-
-  // Latest post first
-  allPosts.sort((a,b)=>(b.timestamp || 0)-(a.timestamp || 0));
-
-  renderPosts(getFilteredPosts());
-
-},(error)=>{
-
-  console.error(error);
-  feed.innerHTML = '<div id="status">Posts load nahi ho sake. Database rules check karein.</div>';
-
-});
-
-// View count update
-async function updateViewCount(postId,bubbleElement){
-
-  if(viewedPostsThisSession.has(postId)) return;
-
-  viewedPostsThisSession.add(postId);
-
-  const viewSpan = bubbleElement.querySelector('.view-count');
-
-  if(viewSpan){
-    viewSpan.innerText = (parseInt(viewSpan.innerText)||0)+1;
-  }
-
-  const postViewRef = ref(db,`posts/${postId}/views`);
-
-  try{
-
-    const result = await runTransaction(postViewRef,(current)=>{
-      return (current || 0)+1;
-    });
-
-    if(!result.committed){
-      throw new Error("View update not committed");
-    }
-
-  }catch(error){
-
-    console.error("View count update failed:",error);
-
-    viewedPostsThisSession.delete(postId);
-
-    if(viewSpan){
-      viewSpan.innerText = Math.max(0,(parseInt(viewSpan.innerText)||1)-1);
-    }
-
-  }
-}
-
-// Search
-searchInput.addEventListener("input",()=>{
-  renderPosts(getFilteredPosts());
-});
-
-function getFilteredPosts(){
-
-  const searchTerm = searchInput.value.toLowerCase().trim();
-
-  return allPosts.filter(post=>{
-
-    return (
-      (post.title || "").toLowerCase().includes(searchTerm) ||
-      (post.content || "").toLowerCase().includes(searchTerm) ||
-      (post.url || "").toLowerCase().includes(searchTerm)
-    );
-
-  });
-
-}
-
-// Render posts
-function renderPosts(postsToRender){
-
-  feed.innerHTML = "";
-
-  if(postsToRender.length === 0){
-    feed.innerHTML = '<div style="text-align:center;color:#8593A6;padding:40px">Koi post nahi mila.</div>';
-    return;
-  }
-
-  postsToRender.forEach(post=>{
-
-    const postElement = renderPost(post);
-
-    feed.appendChild(postElement);
-
-    postElement.addEventListener('click',(e)=>{
-
-      if(
-        e.target.closest('.copy-code-btn') ||
-        e.target.closest('.link-btn')
-      ) return;
-
-      updateViewCount(post.id,postElement);
-
-    });
-
-  });
-
-}
-
-// Create post
-function renderPost(post){
-
-  const div = document.createElement("div");
-  div.className = "bubble";
-
-  const time = post.timestamp
-    ? new Date(post.timestamp).toLocaleString([],{
-        hour:'2-digit',
-        minute:'2-digit'
-      })
-    : "Just now";
-
-  const viewCount = post.views || 0;
-
-  const eyeIcon = `
-  <svg viewBox="0 0 24 24">
-    <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/>
-  </svg>`;
-
-  let html = `
-  <div class="meta">
-    <span>${escapeHtml(post.type || "Text")}</span>
-    <div class="meta-right">
-      <span class="views-badge">
-        ${eyeIcon}
-        <span class="view-count">${viewCount}</span>
-      </span>
-      <span>${time}</span>
-    </div>
-  </div>`;
-
-  if(post.title){
-    html += `<div class="title">${escapeHtml(post.title)}</div>`;
-  }
-
-  if(post.type === "Link" && post.url){
-
-    html += `
-      <div class="content">${escapeHtml(post.content || "")}</div>
-      <a href="${escapeHtml(post.url)}"
-         target="_blank"
-         rel="noopener noreferrer"
-         class="link-btn">
-         🔗 Open Link: ${escapeHtml(post.url)}
-      </a>`;
-
-  }
-  else if(post.type === "Prompt"){
-
-    html += `
-      <div class="code-container">
-
-        <div class="code-header">
-          <span>Prompt Code</span>
-
-          <button class="copy-code-btn" type="button">
-            Copy
-          </button>
-        </div>
-
-        <div class="code-content">${escapeHtml(post.content || "")}</div>
-
-      </div>`;
-
-  }
-  else{
-
-    html += `<div class="content">${escapeHtml(post.content || "")}</div>`;
-
-  }
-
-  if(post.imageUrl){
-    html += `<img src="${escapeHtml(post.imageUrl)}" alt="Post image" loading="lazy">`;
-  }
-
-  div.innerHTML = html;
-
-  // Copy button
-  const copyBtn = div.querySelector(".copy-code-btn");
-
-  if(copyBtn){
-
-    copyBtn.addEventListener("click",async(e)=>{
-
-      e.stopPropagation();
-
-      const text = post.content || "";
-
-      try{
-
-        await navigator.clipboard.writeText(text);
-
-      }catch(error){
-
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-
-      }
-
-      const originalText = copyBtn.innerText;
-
-      copyBtn.innerText = "Copied!";
-      copyBtn.classList.add("copied");
-
-      setTimeout(()=>{
-        copyBtn.innerText = originalText;
-        copyBtn.classList.remove("copied");
-      },2000);
-
-    });
-
-  }
-
-  return div;
-}
-
-// HTML security
-function escapeHtml(str){
-
-  if(!str) return "";
-
-  return String(str).replace(/[&<>"']/g,(m)=>({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#039;"
-  }[m]));
-
-}
-
 </script>
-
 </body>
 </html>
