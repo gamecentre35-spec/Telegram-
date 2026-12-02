@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -190,7 +191,8 @@ header p {
   white-space:pre-wrap;
 }
 
-/* ===== SMALLER PROMPT BOX WITH SCROLL ===== */
+/* PROMPT BOX */
+
 .code-container {
   margin-top:10px;
   border-radius:8px;
@@ -225,31 +227,16 @@ header p {
   gap:4px;
 }
 
-/* Small height + scrollbar so full prompt is NOT previewed */
 .code-content {
   padding:10px 12px;
   overflow-x:auto;
   overflow-y:auto;
-  max-height:90px;        /* chhota box */
+  max-height:90px;
   font-family:monospace;
   font-size:13px;
   color:#e2e8f0;
   white-space:pre;
   line-height:1.4;
-  position:relative;
-}
-
-/* fade so it hints there's more text */
-.code-content::after {
-  content:"";
-  position:sticky;
-  display:block;
-  bottom:0;
-  left:0;
-  right:0;
-  height:24px;
-  background:linear-gradient(to bottom, transparent, #0f172a);
-  pointer-events:none;
 }
 
 .copied {
@@ -267,7 +254,8 @@ header p {
   color:#FBBF24;
 }
 
-/* ===== VIDEO CONTAINERS ===== */
+/* VIDEO */
+
 .video-container {
   margin-top:10px;
   width:100%;
@@ -281,11 +269,12 @@ header p {
   display:block;
 }
 
-/* ===== VIMEO RESPONSIVE IFRAME ===== */
+/* VIMEO */
+
 .vimeo-wrapper {
   position:relative;
   width:100%;
-  padding-top:56.25%; /* 16:9 aspect ratio */
+  padding-top:56.25%;
   border-radius:10px;
   overflow:hidden;
   background:#000;
@@ -327,13 +316,20 @@ header p {
   display:block;
 }
 
+.link-btn {
+  display:inline-block;
+  margin-top:8px;
+  color:#60A5FA;
+  text-decoration:none;
+  font-size:13px;
+}
+
 #status {
   text-align:center;
   color:var(--tg-muted);
   padding:40px 16px;
   font-size:14px;
 }
-
 </style>
 </head>
 
@@ -371,14 +367,16 @@ header p {
 
 <script type="module">
 
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-app.js";
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/13.2.0/firebase-app.js";
 
 import {
   getDatabase,
   ref,
   onValue,
   runTransaction
-} from "https://www.gstatic.com/firebasejs/13.2.0/firebase-database.js";
+}
+from "https://www.gstatic.com/firebasejs/13.2.0/firebase-database.js";
 
 
 /* FIREBASE CONFIG */
@@ -394,7 +392,6 @@ const firebaseConfig = {
   measurementId: "G-F7D1YDPJ0F"
 };
 
-
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
 
@@ -408,45 +405,79 @@ let allPosts = [];
 let viewedPostsThisSession = new Set();
 
 
-/* ===== VIDEO URL HELPERS ===== */
+/* VIMEO URL HELPER */
 
-// Detect if a URL is a Vimeo URL (covers vimeo.com/ID, player.vimeo.com/video/ID,
-// vimeo.com/channels/.../ID, vimeo.com/ID/hash, with optional query params)
 function getVimeoEmbedUrl(rawUrl){
+
   if(!rawUrl) return null;
+
   try{
+
     const url = String(rawUrl).trim();
 
-    // Match patterns:
-    //  https://vimeo.com/1251050545
-    //  https://vimeo.com/1251050545/abcdef123
-    //  https://player.vimeo.com/video/1251050545
-    //  https://vimeo.com/channels/staffpicks/1251050545
     const m = url.match(
       /(?:vimeo\.com\/(?:video\/|channels\/[^/]+\/|groups\/[^/]+\/videos\/)?)(\d+)(?:\/([a-zA-Z0-9]+))?/
     );
+
     if(!m) return null;
 
     const id = m[1];
     const hash = m[2] || "";
-    const embed = `https://player.vimeo.com/video/${id}` +
-                  (hash ? `?h=${hash}` : "");
-    return embed;
+
+    const params = new URLSearchParams();
+
+    params.set("title","0");
+    params.set("byline","0");
+    params.set("portrait","0");
+
+    if(hash){
+      params.set("h",hash);
+    }
+
+    return `https://player.vimeo.com/video/${id}?${params.toString()}`;
+
   }catch(e){
+
+    console.error("Vimeo Error:",e);
     return null;
+
   }
+
 }
 
-// Detect direct MP4 (or other browser-playable video) URL
+
+/* DIRECT VIDEO URL */
+
 function isDirectVideoUrl(rawUrl){
+
   if(!rawUrl) return false;
-  return /\.(mp4|webm|ogg|m4v)(\?|#|$)/i.test(String(rawUrl).trim());
+
+  return /\.(mp4|webm|ogg|m4v)(\?|#|$)/i.test(
+    String(rawUrl).trim()
+  );
+
 }
 
-// Validate a URL is http(s)
+
+/* HTTP URL VALIDATION */
+
 function isHttpUrl(rawUrl){
+
   if(!rawUrl) return false;
-  return /^https?:\/\//i.test(String(rawUrl).trim());
+
+  try{
+
+    const url = new URL(String(rawUrl).trim());
+
+    return url.protocol === "https:" ||
+           url.protocol === "http:";
+
+  }catch(e){
+
+    return false;
+
+  }
+
 }
 
 
@@ -462,6 +493,7 @@ onValue(postsRef,(snapshot)=>{
       '<div id="status">Abhi koi post nahi hai.</div>';
 
     return;
+
   }
 
   snapshot.forEach((childSnapshot)=>{
@@ -529,6 +561,13 @@ async function updateViewCount(postId,bubbleElement){
 
     viewedPostsThisSession.delete(postId);
 
+    if(viewSpan){
+
+      viewSpan.innerText =
+        Math.max(0,(parseInt(viewSpan.innerText)||1)-1);
+
+    }
+
   }
 
 }
@@ -567,7 +606,7 @@ function getFilteredPosts(){
 }
 
 
-/* RENDER ALL POSTS */
+/* RENDER POSTS */
 
 function renderPosts(postsToRender){
 
@@ -579,6 +618,7 @@ function renderPosts(postsToRender){
       '<div style="text-align:center;color:#8593A6;padding:40px">Koi post nahi mila.</div>';
 
     return;
+
   }
 
   postsToRender.forEach(post=>{
@@ -614,11 +654,16 @@ function renderPosts(postsToRender){
 }
 
 
-/* Helper: decide if this post should show a prompt/code box */
+/* PROMPT CHECK */
+
 function isPromptLike(post){
+
   if(post.type === "Link") return false;
+
   if(!post.content || !String(post.content).trim()) return false;
+
   return true;
+
 }
 
 
@@ -630,51 +675,46 @@ function renderPost(post){
 
   div.className = "bubble";
 
-
   const time = post.timestamp
 
     ? new Date(post.timestamp).toLocaleString([],{
-
         hour:"2-digit",
-
         minute:"2-digit"
-
       })
 
     : "Just now";
 
-
   const viewCount = post.views || 0;
 
-
   const eyeIcon = `
-  <svg viewBox="0 0 24 24">
-    <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/>
-  </svg>`;
-
+    <svg viewBox="0 0 24 24">
+      <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/>
+    </svg>
+  `;
 
   let html = `
 
-  <div class="meta">
+    <div class="meta">
 
-    <span>${escapeHtml(post.type || "Text")}</span>
+      <span>${escapeHtml(post.type || "Text")}</span>
 
-    <div class="meta-right">
+      <div class="meta-right">
 
-      <span class="views-badge">
+        <span class="views-badge">
 
-        ${eyeIcon}
+          ${eyeIcon}
 
-        <span class="view-count">${viewCount}</span>
+          <span class="view-count">${viewCount}</span>
 
-      </span>
+        </span>
 
-      <span>${time}</span>
+        <span>${time}</span>
+
+      </div>
 
     </div>
 
-  </div>`;
-
+  `;
 
 
   /* TITLE */
@@ -688,7 +728,6 @@ function renderPost(post){
     `;
 
   }
-
 
 
   /* LINK POST */
@@ -716,8 +755,8 @@ function renderPost(post){
   }
 
 
+  /* PROMPT */
 
-  /* PROMPT / ANY POST WITH CONTENT -> show copy box */
   else if(isPromptLike(post)){
 
     html += `
@@ -749,7 +788,6 @@ function renderPost(post){
   }
 
 
-
   /* NORMAL TEXT */
 
   else{
@@ -765,17 +803,16 @@ function renderPost(post){
   }
 
 
-
-  /* ============ VIDEO PLAYER ============ */
+  /* VIDEO PLAYER */
 
   if(post.videoUrl){
 
     const vimeoEmbed = getVimeoEmbedUrl(post.videoUrl);
+
     const isDirect = isDirectVideoUrl(post.videoUrl);
 
     if(vimeoEmbed){
 
-      /* ---- VIMEO IFRAME (Responsive 16:9) ---- */
       html += `
 
         <div class="video-container">
@@ -814,7 +851,6 @@ function renderPost(post){
 
     else if(isDirect){
 
-      /* ---- DIRECT MP4 / WEBM <video> ---- */
       html += `
 
         <div class="video-container">
@@ -852,9 +888,8 @@ function renderPost(post){
 
     }
 
-    else {
+    else{
 
-      /* ---- Fallback: unknown URL -> show as a link, keep old behavior safe ---- */
       html += `
 
         <div class="video-container">
@@ -878,7 +913,7 @@ function renderPost(post){
   }
 
 
-  /* IMAGE SUPPORT (only when no video) */
+  /* IMAGE SUPPORT */
 
   else if(post.imageUrl){
 
@@ -897,8 +932,7 @@ function renderPost(post){
   div.innerHTML = html;
 
 
-
-  /* PROMPT COPY TIMER */
+  /* COPY PROMPT + VIEW COUNT */
 
   const copyBtn =
     div.querySelector(".copy-code-btn");
@@ -912,6 +946,9 @@ function renderPost(post){
 
       e.stopPropagation();
 
+      // Copy button click also increases view count
+      updateViewCount(post.id,div);
+
       if(copyBtn.disabled) return;
 
       copyBtn.disabled = true;
@@ -922,7 +959,6 @@ function renderPost(post){
 
       timer.innerText =
         `⏳ Copying in ${seconds} seconds...`;
-
 
       const interval = setInterval(async()=>{
 
@@ -976,8 +1012,7 @@ function renderPost(post){
   }
 
 
-
-  /* VIDEO DOWNLOAD TIMER (only if download button exists) */
+  /* DOWNLOAD TIMER */
 
   const downloadBtn =
     div.querySelector(".download-btn");
@@ -1002,7 +1037,6 @@ function renderPost(post){
       timer.innerText =
         `⏳ Download starting in ${seconds} seconds...`;
 
-
       const interval = setInterval(()=>{
 
         seconds--;
@@ -1018,10 +1052,7 @@ function renderPost(post){
 
           clearInterval(interval);
 
-          if(
-            post.downloadUrl &&
-            /^https?:\/\//i.test(post.downloadUrl)
-          ){
+          if(isHttpUrl(post.downloadUrl)){
 
             timer.innerText =
               "✓ Your download link is ready!";
@@ -1031,7 +1062,9 @@ function renderPost(post){
             downloadBtn.innerText =
               "🔗 Open Download Link";
 
-            downloadBtn.onclick = ()=>{
+            downloadBtn.onclick = (e)=>{
+
+              e.stopPropagation();
 
               window.open(
                 post.downloadUrl,
@@ -1060,11 +1093,9 @@ function renderPost(post){
 
   }
 
-
   return div;
 
 }
-
 
 
 /* HTML SECURITY */
@@ -1076,13 +1107,9 @@ function escapeHtml(str){
   return String(str).replace(/[&<>"']/g,(m)=>({
 
     "&":"&amp;",
-
     "<":"&lt;",
-
     ">":"&gt;",
-
     '"':"&quot;",
-
     "'":"&#039;"
 
   }[m]));
