@@ -1,0 +1,1001 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanwar Group Admin</title>
+
+<style>
+:root {
+  --bg:#0f172a;
+  --card:#1e293b;
+  --text:#e2e8f0;
+  --muted:#94a3b8;
+  --accent:#3390EC;
+  --danger:#ef4444;
+  --border:#334155;
+}
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  min-height:100vh;
+  padding:16px;
+}
+.container {
+  max-width:640px;
+  margin:auto;
+}
+.card {
+  background:var(--card);
+  border-radius:12px;
+  padding:20px;
+  margin-bottom:16px;
+  border:1px solid var(--border);
+}
+h1 {
+  font-size:20px;
+  margin-bottom:16px;
+}
+h2 {
+  font-size:16px;
+  margin-bottom:12px;
+  color:var(--muted);
+}
+label {
+  display:block;
+  font-size:13px;
+  color:var(--muted);
+  margin:12px 0 5px;
+}
+input,select,textarea {
+  width:100%;
+  padding:11px 12px;
+  border-radius:8px;
+  border:1px solid var(--border);
+  background:#0f172a;
+  color:var(--text);
+  font-size:14px;
+  font-family:inherit;
+}
+textarea {
+  min-height:100px;
+  resize:vertical;
+}
+button {
+  padding:10px 16px;
+  border-radius:8px;
+  border:none;
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+  margin-top:12px;
+}
+button:disabled {
+  opacity:.6;
+  cursor:not-allowed;
+}
+.btn-primary {
+  background:var(--accent);
+  color:white;
+}
+.btn-danger {
+  background:var(--danger);
+  color:white;
+}
+.btn-secondary {
+  background:#334155;
+  color:var(--text);
+}
+.btn-sm {
+  padding:7px 10px;
+  font-size:12px;
+  margin-top:0;
+}
+#formMessage {
+  padding:10px;
+  border-radius:8px;
+  margin-bottom:12px;
+  font-size:13px;
+  display:none;
+}
+#formMessage.success {
+  display:block;
+  background:#065f46;
+  color:#a7f3d0;
+}
+#formMessage.error {
+  display:block;
+  background:#7f1d1d;
+  color:#fecaca;
+}
+.post-item {
+  border-bottom:1px solid var(--border);
+  padding:12px 0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+}
+.post-item:last-child {
+  border-bottom:none;
+}
+.post-item .info {
+  flex:1;
+  min-width:0;
+}
+.post-item .info strong {
+  font-size:14px;
+  display:block;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.post-item .info span {
+  font-size:12px;
+  color:var(--muted);
+}
+.actions {
+  display:flex;
+  gap:6px;
+  flex-shrink:0;
+}
+#preview {
+  max-width:100%;
+  border-radius:8px;
+  margin-top:8px;
+  display:none;
+}
+#videoPreview {
+  width:100%;
+  max-height:300px;
+  background:#000;
+  border-radius:8px;
+  margin-top:10px;
+  display:none;
+}
+.row {
+  display:flex;
+  gap:10px;
+}
+.row>* {
+  flex:1;
+  min-width:0;
+}
+.hidden {
+  display:none !important;
+}
+.hint {
+  font-size:11px;
+  color:var(--muted);
+  margin-top:5px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="card">
+    <h1>📝 Sanwar Group Admin</h1>
+    <span style="font-size:12px;color:#FBBF24">
+      Admin Dashboard
+    </span>
+  </div>
+
+  <div class="card">
+
+    <h2 id="formTitle">Naya Post Banayein</h2>
+
+    <div id="formMessage"></div>
+
+    <input type="hidden" id="editId">
+
+    <label>Post Title</label>
+    <input type="text" id="postTitle"
+    placeholder="Post title">
+
+    <div class="row">
+
+      <div>
+        <label>Post Type</label>
+
+        <select id="postType">
+          <option value="Prompt">Prompt</option>
+          <option value="Text">Text</option>
+          <option value="Link">Link</option>
+          <option value="Video">Video</option>
+        </select>
+      </div>
+
+      <div id="linkBox" class="hidden">
+        <label>Link URL</label>
+        <input type="url" id="postUrl"
+        placeholder="https://example.com">
+      </div>
+
+    </div>
+
+    <label>Content</label>
+    <textarea id="postContent"
+    placeholder="Prompt ya text yahan likhein..."></textarea>
+
+    <!-- VIDEO FIELDS -->
+
+    <div id="videoFields" class="hidden">
+
+      <label>Video MP4 URL</label>
+
+      <input type="url" id="videoUrl"
+      placeholder="https://example.com/video.mp4">
+
+      <p class="hint">
+        Direct public MP4 video URL paste karein.
+      </p>
+
+      <label>Download URL</label>
+
+      <input type="url" id="downloadUrl"
+      placeholder="https://example.com/download">
+
+      <p class="hint">
+        15 second timer ke baad ye link open hoga.
+      </p>
+
+      <video id="videoPreview" controls playsinline></video>
+
+      <button type="button"
+      class="btn-secondary"
+      id="previewBtn">
+        ▶ Preview Video
+      </button>
+
+    </div>
+
+    <!-- IMAGE UPLOAD -->
+
+    <div id="imageBox">
+
+      <label>Image Upload (ImgBB)</label>
+
+      <input type="file" id="postImage"
+      accept="image/*">
+
+      <img id="preview" alt="Image Preview">
+
+    </div>
+
+    <button class="btn-primary"
+    id="saveBtn">
+      Publish Post
+    </button>
+
+    <button class="btn-secondary hidden"
+    id="cancelEditBtn">
+      Cancel Edit
+    </button>
+
+  </div>
+
+  <div class="card">
+
+    <h2>Published Posts</h2>
+
+    <div id="postsList">Loading...</div>
+
+  </div>
+
+</div>
+
+
+<script type="module">
+
+import {
+  initializeApp
+} from "https://www.gstatic.com/firebasejs/13.2.0/firebase-app.js";
+
+import {
+  getDatabase,
+  ref,
+  push,
+  set,
+  onValue,
+  remove,
+  update
+} from "https://www.gstatic.com/firebasejs/13.2.0/firebase-database.js";
+
+
+/* FIREBASE CONFIG */
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBe4FGAYsgFq5UXL-nqiomOHA6X3Jh7IKg",
+  authDomain: "happy-c4a22.firebaseapp.com",
+  databaseURL: "https://happy-c4a22-default-rtdb.firebaseio.com",
+  projectId: "happy-c4a22",
+  storageBucket: "happy-c4a22.firebasestorage.app",
+  messagingSenderId: "307926114887",
+  appId: "1:307926114887:web:c0b43266d4158329d5c762",
+  measurementId: "G-F7D1YDPJ0F"
+};
+
+
+/* IMGBB API KEY */
+
+const IMGBB_API_KEY =
+"56b8b4ed5ec2cf00804082a980839365";
+
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+const postsRef = ref(db,"posts");
+
+
+/* ELEMENTS */
+
+const formMessage =
+document.getElementById("formMessage");
+
+const postsList =
+document.getElementById("postsList");
+
+const postType =
+document.getElementById("postType");
+
+const videoFields =
+document.getElementById("videoFields");
+
+const linkBox =
+document.getElementById("linkBox");
+
+const imageBox =
+document.getElementById("imageBox");
+
+let editingId = null;
+
+let oldImageUrl = "";
+
+let messageTimeout;
+
+
+/* POST TYPE CHANGE */
+
+postType.addEventListener("change",()=>{
+
+  const type = postType.value;
+
+  videoFields.classList.toggle(
+    "hidden",
+    type !== "Video"
+  );
+
+  linkBox.classList.toggle(
+    "hidden",
+    type !== "Link"
+  );
+
+  imageBox.classList.toggle(
+    "hidden",
+    type === "Video"
+  );
+
+});
+
+
+/* IMAGE PREVIEW */
+
+document.getElementById("postImage")
+.addEventListener("change",(e)=>{
+
+  const file = e.target.files[0];
+
+  const preview =
+  document.getElementById("preview");
+
+  if(file){
+
+    preview.src = URL.createObjectURL(file);
+
+    preview.style.display = "block";
+
+  }else{
+
+    preview.style.display = "none";
+
+  }
+
+});
+
+
+/* VIDEO PREVIEW */
+
+document.getElementById("previewBtn")
+.addEventListener("click",()=>{
+
+  const url =
+  document.getElementById("videoUrl").value.trim();
+
+  const video =
+  document.getElementById("videoPreview");
+
+  if(!isHttpUrl(url)){
+
+    showFormMessage(
+      "Valid video URL dalein.",
+      "error"
+    );
+
+    return;
+  }
+
+  video.src = url;
+
+  video.style.display = "block";
+
+  video.load();
+
+});
+
+
+/* URL VALIDATION */
+
+function isHttpUrl(value){
+
+  try{
+
+    const url = new URL(value);
+
+    return (
+      url.protocol === "https:" ||
+      url.protocol === "http:"
+    );
+
+  }catch{
+
+    return false;
+
+  }
+
+}
+
+
+/* SAVE POST */
+
+document.getElementById("saveBtn")
+.addEventListener("click",async()=>{
+
+  const title =
+  document.getElementById("postTitle").value.trim();
+
+  const type = postType.value;
+
+  const content =
+  document.getElementById("postContent").value.trim();
+
+  const url =
+  document.getElementById("postUrl").value.trim();
+
+  const videoUrl =
+  document.getElementById("videoUrl").value.trim();
+
+  const downloadUrl =
+  document.getElementById("downloadUrl").value.trim();
+
+  const imageFile =
+  document.getElementById("postImage").files[0];
+
+
+  if(!content){
+
+    showFormMessage(
+      "Content khali nahi ho sakta.",
+      "error"
+    );
+
+    return;
+
+  }
+
+
+  if(type === "Link" && !isHttpUrl(url)){
+
+    showFormMessage(
+      "Valid Link URL dalein.",
+      "error"
+    );
+
+    return;
+
+  }
+
+
+  if(type === "Video"){
+
+    if(!isHttpUrl(videoUrl)){
+
+      showFormMessage(
+        "Valid Video MP4 URL dalein.",
+        "error"
+      );
+
+      return;
+
+    }
+
+    if(!isHttpUrl(downloadUrl)){
+
+      showFormMessage(
+        "Valid Download URL dalein.",
+        "error"
+      );
+
+      return;
+
+    }
+
+  }
+
+
+  const saveBtn =
+  document.getElementById("saveBtn");
+
+  saveBtn.disabled = true;
+
+  saveBtn.textContent = "Saving...";
+
+
+  showFormMessage(
+    "Post save ho raha hai...",
+    "success"
+  );
+
+
+  try{
+
+    let imageUrl = oldImageUrl;
+
+
+    /* IMAGE UPLOAD */
+
+    if(type !== "Video" && imageFile){
+
+      const formData = new FormData();
+
+      formData.append("image",imageFile);
+
+      const res = await fetch(
+        `https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`,
+        {
+          method:"POST",
+          body:formData
+        }
+      );
+
+      const data = await res.json();
+
+      if(!res.ok || !data.success){
+
+        throw new Error(
+          data.error?.message || "Image upload failed"
+        );
+
+      }
+
+      imageUrl = data.data.display_url;
+
+    }
+
+
+    /* POST DATA */
+
+    const postData = {
+
+      title:title,
+
+      type:type,
+
+      content:content,
+
+      timestamp: editingId
+        ? Date.now()
+        : Date.now()
+
+    };
+
+
+    if(type === "Link"){
+
+      postData.url = url;
+
+    }
+
+
+    if(type === "Video"){
+
+      postData.videoUrl = videoUrl;
+
+      postData.downloadUrl = downloadUrl;
+
+    }
+
+
+    if(type !== "Video" && imageUrl){
+
+      postData.imageUrl = imageUrl;
+
+    }
+
+
+    if(editingId){
+
+      const postRef =
+      ref(db,`posts/${editingId}`);
+
+      await update(postRef,postData);
+
+      showFormMessage(
+        "Post successfully update ho gaya!",
+        "success"
+      );
+
+    }else{
+
+      const newPostRef = push(postsRef);
+
+      postData.views = 0;
+
+      await set(newPostRef,postData);
+
+      showFormMessage(
+        "Post successfully publish ho gaya!",
+        "success"
+      );
+
+    }
+
+    resetForm();
+
+  }catch(error){
+
+    console.error(error);
+
+    showFormMessage(
+      "Error: "+error.message,
+      "error"
+    );
+
+  }finally{
+
+    saveBtn.disabled = false;
+
+    saveBtn.textContent =
+      editingId ? "Update Post" : "Publish Post";
+
+  }
+
+});
+
+
+/* CANCEL EDIT */
+
+document.getElementById("cancelEditBtn")
+.addEventListener("click",resetForm);
+
+
+/* REALTIME POSTS LIST */
+
+onValue(postsRef,(snapshot)=>{
+
+  postsList.innerHTML = "";
+
+  if(!snapshot.exists()){
+
+    postsList.textContent =
+    "Abhi koi post nahi hai.";
+
+    return;
+
+  }
+
+
+  const posts = [];
+
+  snapshot.forEach((child)=>{
+
+    posts.push({
+
+      id:child.key,
+
+      ...child.val()
+
+    });
+
+  });
+
+
+  posts.sort((a,b)=>
+    (b.timestamp||0)-(a.timestamp||0)
+  );
+
+
+  posts.forEach((post)=>{
+
+    const div = document.createElement("div");
+
+    div.className = "post-item";
+
+
+    const info = document.createElement("div");
+
+    info.className = "info";
+
+
+    const strong = document.createElement("strong");
+
+    strong.textContent =
+      post.title ||
+      post.content?.slice(0,50) ||
+      "Untitled";
+
+
+    const span = document.createElement("span");
+
+    span.textContent = post.type || "Text";
+
+
+    info.append(strong,span);
+
+
+    const actions = document.createElement("div");
+
+    actions.className = "actions";
+
+
+    const editBtn = document.createElement("button");
+
+    editBtn.className = "btn-secondary btn-sm";
+
+    editBtn.textContent = "Edit";
+
+    editBtn.onclick = ()=>startEdit(post);
+
+
+    const deleteBtn = document.createElement("button");
+
+    deleteBtn.className = "btn-danger btn-sm";
+
+    deleteBtn.textContent = "Delete";
+
+    deleteBtn.onclick = ()=>deletePost(post.id);
+
+
+    actions.append(editBtn,deleteBtn);
+
+    div.append(info,actions);
+
+    postsList.appendChild(div);
+
+  });
+
+});
+
+
+/* EDIT POST */
+
+function startEdit(post){
+
+  editingId = post.id;
+
+  oldImageUrl = post.imageUrl || "";
+
+
+  document.getElementById("formTitle")
+  .textContent = "Post Edit Karein";
+
+
+  document.getElementById("postTitle").value =
+  post.title || "";
+
+
+  postType.value = post.type || "Text";
+
+  postType.dispatchEvent(
+    new Event("change")
+  );
+
+
+  document.getElementById("postContent").value =
+  post.content || "";
+
+
+  document.getElementById("postUrl").value =
+  post.url || "";
+
+
+  document.getElementById("videoUrl").value =
+  post.videoUrl || "";
+
+
+  document.getElementById("downloadUrl").value =
+  post.downloadUrl || "";
+
+
+  const preview =
+  document.getElementById("preview");
+
+
+  if(post.imageUrl){
+
+    preview.src = post.imageUrl;
+
+    preview.style.display = "block";
+
+  }else{
+
+    preview.style.display = "none";
+
+  }
+
+
+  const video =
+  document.getElementById("videoPreview");
+
+
+  if(post.videoUrl){
+
+    video.src = post.videoUrl;
+
+    video.style.display = "block";
+
+  }else{
+
+    video.removeAttribute("src");
+
+    video.style.display = "none";
+
+  }
+
+
+  document.getElementById("saveBtn")
+  .textContent = "Update Post";
+
+
+  document.getElementById("cancelEditBtn")
+  .classList.remove("hidden");
+
+
+  window.scrollTo({
+
+    top:0,
+
+    behavior:"smooth"
+
+  });
+
+}
+
+
+/* RESET FORM */
+
+function resetForm(){
+
+  editingId = null;
+
+  oldImageUrl = "";
+
+
+  document.getElementById("formTitle")
+  .textContent = "Naya Post Banayein";
+
+
+  document.getElementById("postTitle").value = "";
+
+  document.getElementById("postContent").value = "";
+
+  document.getElementById("postUrl").value = "";
+
+  document.getElementById("videoUrl").value = "";
+
+  document.getElementById("downloadUrl").value = "";
+
+  document.getElementById("postImage").value = "";
+
+
+  document.getElementById("preview").style.display =
+  "none";
+
+
+  const video =
+  document.getElementById("videoPreview");
+
+  video.pause();
+
+  video.removeAttribute("src");
+
+  video.load();
+
+  video.style.display = "none";
+
+
+  postType.value = "Prompt";
+
+  postType.dispatchEvent(
+    new Event("change")
+  );
+
+
+  document.getElementById("saveBtn")
+  .textContent = "Publish Post";
+
+
+  document.getElementById("cancelEditBtn")
+  .classList.add("hidden");
+
+}
+
+
+/* DELETE POST */
+
+async function deletePost(id){
+
+  if(!confirm("Pakka delete karna hai?")) return;
+
+  try{
+
+    await remove(ref(db,`posts/${id}`));
+
+    showFormMessage(
+      "Post delete ho gaya!",
+      "success"
+    );
+
+    if(editingId === id){
+
+      resetForm();
+
+    }
+
+  }catch(error){
+
+    showFormMessage(
+      "Delete failed: "+error.message,
+      "error"
+    );
+
+  }
+
+}
+
+
+/* MESSAGE */
+
+function showFormMessage(message,type){
+
+  clearTimeout(messageTimeout);
+
+  formMessage.className = type;
+
+  formMessage.textContent = message;
+
+  formMessage.style.display = "block";
+
+
+  messageTimeout = setTimeout(()=>{
+
+    formMessage.style.display = "none";
+
+  },4000);
+
+}
+
+</script>
+
+</body>
+</html>
